@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy — AirSong</title>
+<meta name="description" content="What AirSong collects, what it doesn't, and how it's stored.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #FFFFFF;
+    --bg-soft: #F5F5F7;
+    --ink:     #1D1D1F;
+    --ink-2:   #6E6E73;
+    --ink-3:   #A1A1A6;
+    --rule:    rgba(0, 0, 0, 0.08);
+    --accent:  #E25656;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--ink); color: var(--bg); }
+  img { display: block; max-width: 100%; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 40px; }
+
+  .mono {
+    font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+
+  /* App-icon */
+  .icon-card {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    background: #FFFFFF;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.04),
+      0 14px 32px -10px rgba(0,0,0,0.12),
+      0 4px 12px -6px rgba(0,0,0,0.08);
+  }
+  .icon-card img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* ── Nav ─────────────────────────────────────────────── */
+  nav.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease;
+  }
+  nav.top.scrolled { border-bottom-color: var(--rule); }
+  .top-inner {
+    max-width: 720px; margin: 0 auto; padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-weight: 600; font-size: 17px; letter-spacing: -0.012em;
+  }
+  .brand .icon-card { width: 32px; height: 32px; border-radius: 7px; }
+  .top-right { display: flex; gap: 28px; font-size: 14px; color: var(--ink-2); }
+  .top-right a:hover { color: var(--ink); }
+
+  /* ── Header ──────────────────────────────────────────── */
+  header.page-head {
+    padding: 64px 0 12px;
+  }
+  .page-head .icon-card {
+    width: 80px; height: 80px;
+    border-radius: 20px;
+    margin-bottom: 36px;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+  .page-head .meta {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--ink-2);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Intro ───────────────────────────────────────────── */
+  .intro {
+    padding: 32px 0 8px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 48px;
+  }
+  .intro p {
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 16px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  .intro p strong {
+    font-weight: 600;
+  }
+  .intro a.inline {
+    color: var(--accent); border-bottom: 1.5px solid var(--accent);
+  }
+
+  /* ── Sections ────────────────────────────────────────── */
+  main { padding: 24px 0 56px; }
+
+  h2 {
+    font-size: 28px; line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 56px 0 18px;
+  }
+
+  p, li {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  p + p, p + ul, ul + p { margin-top: 14px; }
+
+  /* Dash-prefix lists, no round bullets */
+  ul.dash {
+    list-style: none; padding-left: 0;
+    margin: 8px 0;
+  }
+  ul.dash li {
+    position: relative; padding-left: 22px;
+    margin: 12px 0;
+  }
+  ul.dash li::before {
+    content: "—";
+    position: absolute; left: 0;
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  ul.dash li strong { font-weight: 600; }
+
+  em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  a.inline {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    transition: opacity .15s ease;
+  }
+  a.inline:hover { opacity: 0.7; }
+
+  code {
+    font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 14px;
+    background: var(--bg-soft);
+    padding: 1px 7px;
+    border-radius: 4px;
+  }
+
+  /* ── Footer ──────────────────────────────────────────── */
+  footer {
+    padding: 56px 0 56px;
+    border-top: 1px solid var(--rule);
+    margin-top: 64px;
+  }
+  .foot-row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 24px; flex-wrap: wrap;
+    font-size: 14px; color: var(--ink-2);
+  }
+  .foot-brand {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: var(--ink); font-weight: 600;
+  }
+  .foot-brand .icon-card { width: 28px; height: 28px; border-radius: 6px; }
+  .foot-links { display: flex; gap: 28px; }
+  .foot-links a:hover { color: var(--ink); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 24px; }
+    .top-inner { padding: 0 24px; }
+    header.page-head { padding-top: 48px; }
+    .page-head .icon-card { width: 72px; height: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <div class="top-inner">
+    <a href="/" class="brand">
+      <span class="icon-card"><img src="icon.png" alt=""></span>
+      <span>AirSong</span>
+    </a>
+    <div class="top-right">
+      <a href="/">Home</a>
+      <a href="mailto:nicobordunenko@gmail.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="page-head">
+  <span class="icon-card"><img src="icon.png" alt="AirSong"></span>
+  <h1>What we keep, and what we don&rsquo;t.</h1>
+  <p class="meta">Effective June 3, 2026 · Last updated June 3, 2026</p>
+</header>
+
+<section class="intro">
+  <p>AirSong stores only what&rsquo;s needed to deliver a message: your sign-in identifier, your username, the service you prefer, your chats, and a device token for push notifications.</p>
+  <p><strong>No ads. No analytics SDKs. No data sold or rented.</strong> You can delete your account and everything attached to it by emailing <a href="mailto:nicobordunenko@gmail.com" class="inline">nicobordunenko@gmail.com</a>.</p>
+</section>
+
+<main>
+
+<h2>Who runs this</h2>
+<p>AirSong is a cross-platform music link service operated by Nikolay Bordunenko. This page explains what information passes through it, how it&rsquo;s used, and how to remove it.</p>
+
+<h2>What we collect</h2>
+<ul class="dash">
+  <li><strong>An account identifier</strong> from your sign-in provider (Apple or Google), or your Telegram user ID if you use the Telegram Mini App. We never receive your password.</li>
+  <li><strong>Your profile.</strong> A username and the streaming service you set as default &mdash; Spotify, Apple Music, YouTube Music, Yandex Music, or Deezer.</li>
+  <li><strong>Your messages and links.</strong> The text and music URLs you send in chats. Stored on our server so they can be delivered and displayed across devices.</li>
+  <li><strong>A push token.</strong> A device-specific token from Apple Push Notification Service or Firebase Cloud Messaging, used only to notify you of new messages.</li>
+  <li><strong>Optionally, a Yandex Music OAuth token</strong> &mdash; only if you explicitly connect Yandex Music in the Profile screen. You can disconnect at any time.</li>
+</ul>
+<p>We do <em>not</em> collect advertising IDs, location, contacts, photos, or biometric data.</p>
+
+<h2>How it&rsquo;s used</h2>
+<ul class="dash">
+  <li>Creating your account and signing you in.</li>
+  <li>Delivering messages and track previews between you and other AirSong users.</li>
+  <li>Resolving a track URL into the equivalent link on the recipient&rsquo;s preferred service.</li>
+  <li>Sending push notifications when you receive a message.</li>
+  <li>Diagnosing service issues &mdash; server logs may contain timestamps and error messages, retained for no longer than 30 days.</li>
+</ul>
+
+<h2>Third parties we talk to</h2>
+<p>AirSong sends limited information to the following providers to deliver core functionality:</p>
+<ul class="dash">
+  <li><strong>Apple Sign In / Google Sign In</strong> for authentication.</li>
+  <li><strong>Apple Push Notification Service</strong> and <strong>Firebase Cloud Messaging</strong> for push delivery.</li>
+  <li><strong>Supabase</strong> (managed PostgreSQL, EU region) for storing your account, chats, and messages.</li>
+  <li><strong>Spotify, Apple Music, YouTube Music, Yandex Music, Deezer public APIs</strong> for looking up track metadata. We send only the public track ID or a search string &mdash; never your personal data.</li>
+  <li><strong>Yandex OAuth</strong> only if you explicitly connect your Yandex Music account.</li>
+  <li><strong>Expo / EAS</strong> for managed push routing.</li>
+</ul>
+<p>We do not sell or rent personal information. We do not use your data for advertising. AirSong contains no ads and no in-app purchases.</p>
+
+<h2>What other users see</h2>
+<p>When you start a chat with another AirSong user, your username and the messages and links you send are visible to them. Your account identifier and push token are never exposed to other users.</p>
+
+<h2>How long we keep it</h2>
+<p>We retain your data while your account is active. You can request deletion of your account and all of its data by emailing <a href="mailto:nicobordunenko@gmail.com" class="inline">nicobordunenko@gmail.com</a>. After a valid request, we permanently delete your account record, chats, messages, push token, and any optional OAuth tokens within thirty days.</p>
+
+<h2>Security</h2>
+<p>All traffic between the app and our server is encrypted using HTTPS (TLS&nbsp;1.2 or higher). Authentication tokens live in your device&rsquo;s secure storage &mdash; Keychain on iOS, Keystore on Android. The database is managed PostgreSQL with access limited to our backend via authenticated credentials.</p>
+
+<h2>Children</h2>
+<p>AirSong is intended for users aged 13 and older. We do not knowingly collect personal information from children under 13. If you believe we have, contact us and we will delete it.</p>
+
+<h2>Where the servers live</h2>
+<p>In the European Union. By using AirSong you consent to the transfer and processing of your data in the EU.</p>
+
+<h2>Changes to this page</h2>
+<p>This policy may be updated over time. The &ldquo;Last updated&rdquo; date at the top reflects the most recent revision. Significant changes will be communicated within the app.</p>
+
+<h2>Contact</h2>
+<p>Questions, deletion requests, or anything else: <a href="mailto:nicobordunenko@gmail.com" class="inline">nicobordunenko@gmail.com</a>.</p>
+
+</main>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a href="/" class="foot-brand">
+        <span class="icon-card"><img src="icon.png" alt=""></span>
+        <span>AirSong</span>
+      </a>
+      <div class="foot-links">
+        <a href="/">Home</a>
+        <a href="mailto:nicobordunenko@gmail.com">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 4);
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>
